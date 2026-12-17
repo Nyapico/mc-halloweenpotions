@@ -1,0 +1,89 @@
+# ハロウィン用ポーション（2026-11-03）。すべて「材料（MMOItems の MATERIAL）＋奇妙なポーション」で醸造する。
+# レッドストーン = long（延長）、グロウストーン = strong（強化）、火薬 = スプラッシュ（各段にある）。
+# tiers に書いた段だけレシピができる。書かない段は作れない。
+# kind:
+#   vanilla … バニラの効果。effects に 'effect:強さ(0=I):秒' を並べる（即時系は秒を 1 に）
+#   hide    … seconds の間、敵の mob に狙われない（狙っていたら毎 tick ほかの人へ移す）。本人が攻撃すると切れる。
+#             タグ hwpot_hide を付けるので、hwboss の hw-kingdoom.sk は掴み・鎖の相手に選ばない
+#   vampire … seconds の間、与えたダメージの value（mob）/ value-player（プレイヤー）を回復
+#   grief   … seconds の間、殴った相手の回復量を value 減らす（殴ってから mark-seconds 秒）
+#   invuln  … seconds の間、どんなダメージも受けない（奈落は除く）。タグ hwpot_inv で大王の確定ダメージ・即死も防ぐ（hw-kingdoom.sk）
+#   witch   … seconds の間、受ける最終ダメージを value 減らす。Skript の確定ダメージは
+#             タグ hwpot_dr<百分率>（例 hwpot_dr15）を見て掛ける（hwboss の hw-kingdoom.sk）
+# splash … false ならスプラッシュを作らない（既定 true）
+# yield … 奇妙なポーションから作ったときの1スロットあたりの本数。2 以上ならその本数まで重ねられる。強化・スプラッシュ化は入っていた本数のまま
+# スプラッシュはプレイヤーにだけ効く（mob・ボスには何も起きない）。離れるほど時間が短い（バニラと同じ）
+
+grief-mark-seconds: 5
+
+# この台では効かない薬の ID（飲めない・投げられない。醸造はできる）。首なし騎士の不死薬（knight）は hwboss だけで効かせる（11-03）
+disabled-here: []
+
+potions:
+  pumpkin:
+    ingredient: HW_PUMPKIN_SHARD
+    name: '&6カボチャの滋養薬'
+    color: '#E0791B'
+    kind: vanilla
+    yield: 1
+    tiers:
+      base:   { effects: [ 'instant_health:1:1' ] }
+      strong: { effects: [ 'instant_health:2:1' ] }
+  bone:
+    ingredient: HW_CURSED_BONE
+    name: '&f骨身の薬'
+    color: '#D8D2B8'
+    kind: vanilla
+    yield: 1
+    tiers:
+      base:   { effects: [ 'resistance:0:180' ] }
+      long:   { effects: [ 'resistance:0:480' ] }
+      strong: { effects: [ 'resistance:1:90' ] }
+  soul:
+    ingredient: HW_SOUL_FRAGMENT
+    name: '&b霊魂の隠れ薬'
+    color: '#7FD8E8'
+    kind: hide
+    yield: 1
+    tiers:
+      base: { seconds: 20 }
+      long: { seconds: 30 }
+  vampire:
+    ingredient: HW_VAMPIRE_FANG
+    name: '&4吸血の血薬'
+    color: '#7A0A14'
+    kind: vampire
+    yield: 2
+    tiers:
+      base:   { seconds: 60,  value: 0.10, value-player: 0.05 }
+      long:   { seconds: 120, value: 0.10, value-player: 0.05 }
+      strong: { seconds: 40,  value: 0.18, value-player: 0.07 }
+  lament:
+    ingredient: HW_LAMENT_ROSE
+    name: '&8嘆きの呪い'
+    color: '#2B1B33'
+    kind: grief
+    yield: 1
+    tiers:
+      base:   { seconds: 60,  value: 0.30 }
+      long:   { seconds: 120, value: 0.30 }
+      strong: { seconds: 30,  value: 0.45 }
+  witch:
+    ingredient: HW_GRIMOIRE_PAGE
+    name: '&5大魔女の秘薬'
+    color: '#8E3CC8'
+    kind: witch
+    yield: 2
+    tiers:
+      base:   { seconds: 30, value: 0.15 }
+      long:   { seconds: 60, value: 0.15 }
+      strong: { seconds: 15, value: 0.22 }
+  # 首なし騎士の不死薬（11-03）: 5 秒の無敵。延長・強化なし（スプラッシュはあり）。1 スロット 1 本
+  knight:
+    ingredient: HW_HORSESHOE
+    name: '&7首なし騎士の不死薬'
+    color: '#5B6C8F'
+    kind: invuln
+    yield: 1
+    tiers:
+      base: { seconds: 5 }

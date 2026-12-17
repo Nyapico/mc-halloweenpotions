@@ -1,0 +1,13 @@
+name: HalloweenPotions
+version: 0.1.6
+api-version: '1.21'
+main: net.domcraft.halloweenpotions.HalloweenPotions
+depend: [MMOItems]
+softdepend: [MythicLib]
+commands:
+  hwpotion:
+    usage: /hwpotion <give <名前> <ID> [base|long|strong] [splash] [本数]|list|reload>
+    permission: halloweenpotions.admin
+permissions:
+  halloweenpotions.admin:
+    default: op
